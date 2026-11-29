@@ -174,7 +174,7 @@ export const UNIVERSE_REALMS: UniverseRealm[] = [
     description:
       'Our interactive branching-fiction imprint hosted by brother and sister Rowan & Iris Hawthorne—where every Crossroads option opens a complete, coequal storyline.',
     nolanOrGwenTip:
-      'Mallory: “Every signpost remembers what you chose earlier—even down to how peaceful or watchful our nights feel once all three of us reach Vaeloria.”',
+      'Mallory: “Every signpost remembers what you chose earlier—from how rough Nolan’s road into Vaeloria felt to the night Keepers’ Hall finally gave him unbroken rest.”',
     hintKeywords: ['crossroad', 'branch', 'choice', 'choose', 'path', 'interactive', 'rowan', 'iris']
   },
   {
@@ -554,7 +554,7 @@ export const TWO_WORLD_CHRONICLES: StoryMilestone[] = [
     body:
       'Ascending into Keepers’ Hall, it takes all three of them—Nolan’s steady inner horizon ring, Mallory’s middle runic gear cipher, and Gwen’s outer twin-moon star math—to wake the Three-Ring Bronze Astrolabe. Stepping through the re-lit amber archway back into Studio 205, they gasp as the VCR clock still reads 9:15 PM and the hold music hasn’t advanced a single bar! Together they roll both wheelchairs, Grandpa Walter’s framed photo, their laptops, and Mallory’s sneakers home into Keepers’ Hall.',
     crossroadsNote:
-      'Path-Aware Nights in Keepers’ Hall: On the eight-foot cedar canopy bed—always Nolan in the middle with Gwen on one side and Mallory on the other—Book Two remembers your Book One trail, rendering either deep, peaceful rest or Gwen and Mallory gently grounding Nolan through a watchful flashback.',
+      'The Hearth-Chord of Keepers’ Hall: On the eight-foot cedar canopy bed—always Nolan in the middle with Gwen on one side and Mallory on the other—even if Nolan arrived in Vaeloria still terrified at night from Book One’s hardest road, Keepers’ Hall’s warm rose-quartz and star-moss harmony finally cradles him into deep, unbroken, restful sleep.',
     imageUrl: `${CDN_BASE}/raggiesoft-books/images/scenes/waystation/e001/e001_c005_p002_nine_fifteen_studio_return.jpg`,
     imageAlt:
       'Stepping from a glowing amber stained-glass portal archway back into rainy Studio 205 in Norfolk, Nolan Lennox, taller sister Gwen Lennox on their single-tube Lofstrand forearm crutches, and Mallory Walsh look in amazement at the silver VCR beneath the television still glowing green at 9:15 beside their folded wheelchairs',
