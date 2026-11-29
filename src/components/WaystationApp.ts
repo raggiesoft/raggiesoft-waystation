@@ -716,7 +716,7 @@ export function createWaystationApp(config: AppConfig): m.Component {
   function renderChroniclesPage(baseOrigin: string): m.Vnode {
     return m('div', [
       m('header.ws-page-intro', [
-        m('span.ws-eyebrow', '📖 Book One & Book Two • 4 Story Crossroads • 51 Illustrations'),
+        m('span.ws-eyebrow', '📖 Book One & Book Two • 19 Story Crossroads • 68 Illustrations'),
         m(
           'h1.ws-hero-title',
           'From Norfolk’s Bus Terminal & Studio 205 to Twin-Moon Vaeloria'
@@ -732,7 +732,7 @@ export function createWaystationApp(config: AppConfig): m.Component {
           ]),
           m('a.ws-btn.ws-btn-secondary', { href: 'https://books.raggiesoft.com/waystation/illustrations' }, [
             m('span', { 'aria-hidden': 'true' }, '🖼️'),
-            m('span', 'Browse All 51 Book Illustrations')
+            m('span', 'Browse All 68 Book Illustrations')
           ]),
           m(
             'a.ws-btn.ws-btn-secondary',
