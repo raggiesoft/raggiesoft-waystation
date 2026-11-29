@@ -555,44 +555,44 @@ export function createWaystationApp(config: AppConfig): m.Component {
             m('div', [
               m('span.ws-eyebrow', [
                 m('span', { 'aria-hidden': 'true' }, '🏛️'),
-                m('span', 'Architectural Tour • Keepers’ Hall & The Glowing Hearth-Archway')
+                m('span', 'Architectural Tour • Cozy Heart Suite Inside an 18,600 Sq Ft Mountain Manor')
               ]),
               m(
                 'h2.ws-section-title',
                 { id: 'sanctuary-home-heading' },
-                'Built Around the Glowing Archway: Inside Nolan, Gwen & Mallory’s Vaeloria Home'
+                'Cozy Heart Suite at the Center, Grand Step-Free Mansion All Around'
               ),
               m(
                 'p.ws-card-body',
-                'Once Nolan, Gwen, and Mallory reach the high peaks on their Crossroads journey and re-harmonize the Three-Ring Bronze Astrolabe, they discover the Slow-Footed Order built Keepers’ Hall—and the valley towns beyond—as a living, step-free world that answers every hardship of their old Norfolk studio:'
+                'Right behind the Glowing Hearth-Archway sits Nolan, Gwen, and Mallory’s cozy Heart Suite—sized like Grandpa Walter’s beloved Chesapeake home so everything at night stays within ten easy forearm-crutch steps—while forty-eight hours of Astrolabe warmth unlock the surrounding eighteen-thousand-square-foot Keepers’ Hall Mansion for full-speed wheelchair exploration:'
               ),
               m('div.ws-realm-grid.ws-mt-md', [
                 m('article.ws-arch-card', [
-                  m('h3.ws-card-title', '🚪 The Glowing Hearth-Archway'),
+                  m('h3.ws-card-title', '🏡 The Cozy Heart Suite & Canopy Bed'),
                   m(
                     'p.ws-card-body',
-                    'Built directly into the living rock between the Astrolabe courtyard and Keepers’ Hall, a gentle curtain of warm starlight keeps out mountain wind and rain without a single heavy door or step—so nobody ever has to let go of a forearm-crutch grip or wheelchair rim to glide inside.'
+                    'Entered through a warm starlight curtain with zero heavy door or step: houses the crackling Great Hearth, thirty-two-inch seated copper kitchen, curbless ninety-eight-degree bath, soothing Hearth-Chord stone, and the wide Twin-Moon Canopy Bed where all three choose to sleep together every night—Nolan in the middle with Gwen on one side and Mallory on the other.'
                   )
                 ]),
                 m('article.ws-arch-card', [
-                  m('h3.ws-card-title', '🛏️ Eight-Foot Twin-Moon Canopy Bed'),
+                  m('h3.ws-card-title', '📚 Grand Star-Archive Library Wing'),
                   m(
                     'p.ws-card-body',
-                    'Retiring Studio 205’s cramped fifty-four-inch mattress, a wide transfer-height carved cedar bed beneath a crystal twin-moon skylight easily sleeps all three adults—Nolan right in the middle with sister Gwen on one side and girlfriend Mallory on the other under Grandpa Walter’s plaid blanket.'
+                    'Beyond the Heart Suite’s western cedar arch stretches a sunlit two-story library with ten-foot rose-quartz wheelchair promenades, sweeping ramps, and counterweighted brass book-wheels that lower upper star-folios smoothly down to seated lap height.'
                   )
                 ]),
                 m('article.ws-arch-card', [
-                  m('h3.ws-card-title', '🍲 Seated Hearth Kitchen & Cloudbrook Lifts'),
+                  m('h3.ws-card-title', '🍋 Glass Winter Orchard & Warm Lagoon'),
                   m(
                     'p.ws-card-body',
-                    'Step-free stone-and-copper seated counters take every ounce of strain off wrists and knees, while water-balanced cliff lifts connect Keepers’ Hall straight down to Cloudbrook Hollow’s wheelchair-height artisan markets and tea terraces.'
+                    'A crystal-vaulted four-season conservatory where honey-plum, lemon, and jasmine trees grow at seated reach around a ninety-four-degree waterfall mineral lagoon with a gentle submerged stone ramp.'
                   )
                 ]),
                 m('article.ws-arch-card', [
-                  m('h3.ws-card-title', '🔭 Moon-Glass Ramps & Thermal Bath'),
+                  m('h3.ws-card-title', '⚙️ Workshop, Water-Lifts & Guest Wing'),
                   m(
                     'p.ws-card-body',
-                    'Sweeping, stair-free rose-quartz ramps link a spacious ninety-eight-degree mineral soaking bath to the Moon-Glass Observatory, where Gwen’s star-vellum charts, Mallory’s runic slates, and Nolan’s causeway maps chart sixteen active portals.'
+                    'Across the eastern arch sit a wheelchair-and-runic workshop, a seated wind-harp music salon, twin whisper-silent water-balanced lifts up to the Moon-Glass Observatory, and four step-free guest suites ready whenever Bramwell, Maren, Caelia, or Doran & Tamsin visit.'
                   )
                 ])
               ])
