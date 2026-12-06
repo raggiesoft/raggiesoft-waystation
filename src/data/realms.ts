@@ -111,8 +111,8 @@ export const UNIVERSE_REALMS: UniverseRealm[] = [
     archwayTitle: 'The Sapphire Lens & Compass Arch',
     category: 'hub',
     glyph: '♿',
-    url: 'https://a11y.raggiesoft.com',
-    hostDisplay: 'a11y.raggiesoft.com',
+    url: 'https://raggiesoftstudio.com/accessibility-studio',
+    hostDisplay: 'raggiesoftstudio.com',
     description:
       'Desktop studio and developer toolkit for inspecting, reviewing, and fixing digital accessibility across websites, color contrast, and timed captions.',
     nolanOrGwenTip:
