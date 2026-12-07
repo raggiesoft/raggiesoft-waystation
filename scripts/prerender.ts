@@ -1,23 +1,23 @@
 /**
  * @license MIT
  * ============================================================================
- * scripts/prerender.ts — Node Static Site Generator Using `mithril-node-render`
+ * scripts/prerender.ts — Node Static Site Generator Using `renderMithrilVnode`
  * Property: https://waystation.raggiesoft.com (raggiesoft-waystation)
  * ============================================================================
  * PLAIN-ENGLISH OVERVIEW (100-LEVEL STATIC SITE GENERATION GUIDE):
- *   How does Mithril.js pre-render static HTML on the server?
+ *   How does Mithril.js pre-render static HTML on the server at build time?
  *     1. `renderMithrilVnode` walks the exact same `createWaystationApp(...)`
  *        Hyperscript component tree used in the browser and serializes its
  *        Virtual-DOM Vnodes into an HTML string right inside Node.js!
- *     2. We wrap that HTML inside our accessible document shell—using ABSOLUTE
- *        `https://waystation.raggiesoft.com/assets/...` asset URLs inside
- *        `dist/404.html` as extra defense-in-depth alongside Nginx's `/assets/`
- *        location block so even if any proxy or sub-path serves `404.html`,
- *        CSS and Mithril JS load 100% reliably!
- *     3. Writes `/index.html`, `/guides/index.html`, `/realms/index.html`,
- *        `/404.html` (`noindex, follow`), `/sitemap.xml`, `/robots.txt`, and
- *        our IndexNow verification file, enforcing `<title>` <= 60 chars and
- *        `<meta description>` <= 155 chars!
+ *     2. `buildHtmlDocument` wraps that HTML inside our accessible document
+ *        shell—using ABSOLUTE `https://waystation.raggiesoft.com/assets/...`
+ *        asset URLs inside `dist/404.html` as extra defense-in-depth alongside
+ *        Nginx's `/assets/` location block so even when an unmapped subdomain
+ *        serves `404.html`, CSS and Mithril JS load 100% reliably!
+ *     3. Writes `/index.html`, `/guides/index.html`, `/story/index.html`,
+ *        `/realms/index.html`, `/404.html` (`noindex, follow`), `/sitemap.xml`,
+ *        `/robots.txt`, and our IndexNow verification file, enforcing strict
+ *        search-preview caps (`<= 60` char title and `<= 155` char description).
  * ============================================================================
  */
 
@@ -35,12 +35,17 @@ import {
   type PageRouteSpec
 } from '../src/data/realms.js';
 
+// Shared CDN path where our Waystation Astrolabe & Twin-Moons favicons live.
 const FAVICON_CDN_BASE = `${CDN_BASE}/raggiesoft-books/images/favicons/waystation`;
 
+// Convert ES Module `import.meta.url` into filesystem paths for `rootDir` and `dist/`.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 
+/**
+ * Escapes `&`, `<`, `>`, and `"` for safe interpolation into `<head>` attributes and titles.
+ */
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -49,6 +54,11 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Wraps pre-rendered Mithril `#app` HTML inside the complete `<!doctype html>` shell,
+ * enforcing OpenGraph `1200x630` card metadata, RaggieSoft Network Bar integration,
+ * and Schema.org `WebPage` JSON-LD structured data.
+ */
 function buildHtmlDocument(opts: {
   route: PageRouteSpec;
   appHtml: string;
@@ -56,6 +66,7 @@ function buildHtmlDocument(opts: {
 }): string {
   const { route, appHtml, is404 } = opts;
 
+  // Fail fast during `npm run build` if any route title/description drifts past SEO limits!
   if (route.seoTitle.length > 60) {
     throw new Error(`SEO Title exceeds 60 chars (${route.seoTitle.length}): ${route.seoTitle}`);
   }
@@ -66,6 +77,8 @@ function buildHtmlDocument(opts: {
   }
 
   const canonicalUrl = `${SITE_ORIGIN}${route.path === '/' ? '/' : route.path}`;
+
+  // Schema.org JSON-LD (`application/ld+json`): serialized via `JSON.stringify` with zero comments.
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -84,6 +97,7 @@ function buildHtmlDocument(opts: {
   return `<!doctype html>
 <!--
   The Uncharted Waystation (https://waystation.raggiesoft.com)
+  Hosted by Keepers Nolan Lennox, Gwen Lennox, and Mallory Walsh.
   Pre-rendered with Mithril.js Hyperscript Static SSG and TypeScript.
 -->
 <html lang="en">
@@ -179,6 +193,11 @@ function buildHtmlDocument(opts: {
 `;
 }
 
+/**
+ * Main static build orchestrator: copies CSS & `public/` icons, pre-renders all
+ * canonical routes plus `/404.html`, emits `sitemap.xml`, `robots.txt`, and
+ * IndexNow key verification, and cleans up `.ssg-temp`.
+ */
 async function main(): Promise<void> {
   fs.mkdirSync(path.join(distDir, 'assets'), { recursive: true });
   fs.copyFileSync(
@@ -199,6 +218,7 @@ async function main(): Promise<void> {
     }
   }
 
+  // Pre-render each canonical Waystation page (`/`, `/guides`, `/story`, `/realms`)
   for (const route of WAYSTATION_ROUTES) {
     const appHtml = renderMithrilVnode(
       m(createWaystationApp({ initialPath: route.path, force404Mode: false }))
@@ -217,13 +237,13 @@ async function main(): Promise<void> {
     console.log(`  ✓ Prerendered ${route.path} -> ${SITE_ORIGIN}${route.path}`);
   }
 
-  // Prerender genuine 404 Rift Catch-All Page (`dist/404.html` with `noindex, follow`)
+  // Pre-render genuine 404 Rift Catch-All Page (`dist/404.html` with `noindex, follow`)
   const route404: PageRouteSpec = {
     path: '/',
     navLabel: '404 Rift',
     seoTitle: '404 Uncharted Rift | The Uncharted Waystation',
     seoDescription:
-      'That subdomain or trail is unmapped—Nolan, Gwen, and Mallory welcome you to our 1980s fantasy Waystation to point you across RaggieSoft.',
+      'That subdomain or trail is unmapped—Keepers Nolan, Gwen, and Mallory welcome you to our 1980s fantasy Waystation to point you across RaggieSoft.',
     ogImage: `${CDN_BASE}/raggiesoft-books/images/og/waystation/waystation-404-og.jpg`,
     ogImageAlt:
       '404 Uncharted Dimensional Rift social card showing barefoot Keepers Nolan and Gwen Lennox and Mallory Walsh welcoming lost travelers to the Waystation courtyard under twin moons.'
@@ -238,7 +258,7 @@ async function main(): Promise<void> {
   );
   console.log('  ✓ Prerendered /404.html (1980s Fantasy Rift Catch-All, noindex)');
 
-  // Sitemap, robots.txt, and IndexNow verification key
+  // Generate `sitemap.xml`, `robots.txt`, and IndexNow verification file
   const todayIso = new Date().toISOString().slice(0, 10);
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
