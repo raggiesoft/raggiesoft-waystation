@@ -143,6 +143,7 @@ function buildHtmlDocument(opts: {
     <!-- Complete OpenGraph (1200x630) & Social Unfurl Metadata -->
     <meta property="og:site_name" content="The Uncharted Waystation" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="${FAVICON_CDN_BASE}/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${escapeHtml(route.seoTitle)}" />
     <meta property="og:description" content="${escapeHtml(route.seoDescription)}" />
