@@ -193,7 +193,7 @@ function buildHtmlDocument(opts: {
     <meta name="twitter:image" content="${escapeHtml(route.ogImage)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(route.ogImageAlt)}" />
 
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261125g" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214b" />
     <link rel="stylesheet" href="${is404 ? `${SITE_ORIGIN}/assets/waystation.css` : '/assets/waystation.css'}" />
     ${is404 ? '' : `<script type="application/ld+json">${jsonLd}</script>`}
   </head>
@@ -218,7 +218,8 @@ function buildHtmlDocument(opts: {
       is404 ? 'true' : 'false'
     }">${appHtml}</div>
 
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261125g" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-portal-i18n.js?v=20261214b" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261214b" defer></script>
     <script type="module" src="${is404 ? `${SITE_ORIGIN}/assets/waystation-app.js` : '/assets/waystation-app.js'}"></script>
   </body>
 </html>
