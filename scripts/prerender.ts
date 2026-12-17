@@ -218,8 +218,7 @@ function buildHtmlDocument(opts: {
       is404 ? 'true' : 'false'
     }">${appHtml}</div>
 
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-portal-i18n.js?v=20261214b" defer></script>
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261214b" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261216a" defer></script>
     <script type="module" src="${is404 ? `${SITE_ORIGIN}/assets/waystation-app.js` : '/assets/waystation-app.js'}"></script>
   </body>
 </html>
