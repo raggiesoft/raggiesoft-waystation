@@ -122,7 +122,7 @@ export const UNIVERSE_REALMS: UniverseRealm[] = [
     url: 'https://launcher.raggiesoft.com',
     hostDisplay: 'launcher.raggiesoft.com',
     description:
-      'One calm, account-free desktop home to install, open, and update RaggieSoft Book Reader, The Listening Room, Backstage, and StoreTrainer for offline enjoyment.',
+      'One calm, account-free desktop home to install, open, and update RaggieSoft Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer for offline enjoyment.',
     keeperTip:
       'Mallory: “Clean systems design in action—every desktop app opens from one uncluttered dock with zero accounts or surprise pop-ups getting in your way.”',
     hintKeywords: ['launcher', 'desktop', 'app', 'download', 'install', 'setup', 'update', 'offline', 'suite']
@@ -216,7 +216,7 @@ export const UNIVERSE_REALMS: UniverseRealm[] = [
   },
   {
     id: 'music',
-    name: 'The Listening Room',
+    name: 'RaggieSoft Engine Room',
     archwayTitle: 'The Starlight Amphitheater Arch',
     category: 'music',
     glyph: '🎧',
